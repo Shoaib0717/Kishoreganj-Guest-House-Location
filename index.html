@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Kishoreganj Government Guest Houses</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+.label {
+    background: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.title-box {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    background: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title-box">
+সরকারি আবাসিক রেস্ট হাউজ — কিশোরগঞ্জ
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const map = L.map('map').setView(
+    [24.443, 90.778],
+    13
+);
+
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        maxZoom: 19,
+        attribution:
+        '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
+
+/* Guest House locations */
+
+const places = [
+
+{
+name: "জেলা পরিষদ ডাক বাংলো",
+lat: 24.4274821,
+lng: 90.7874494
+},
+
+{
+name: "সড়ক ও জনপথ বিভাগ (সওজ)",
+lat: 24.4515455,
+lng: 90.7773991
+},
+
+{
+name: "নির্বাহী প্রকৌশলীর কার্যালয়, কিশোরগঞ্জ গণপূর্ত বিভাগ",
+lat: 24.4465022,
+lng: 90.7777541
+},
+
+{
+name: "Kishoreganj Water Development Division",
+lat: 24.4448585,
+lng: 90.7697777
+},
+
+{
+name: "পল্লী বিদ্যুৎ সমিতি গেস্ট হাউস",
+lat: 24.4633555,
+lng: 90.7733650
+},
+
+{
+name: "পাট গবেষণা আঞ্চলিক কেন্দ্র, কিশোরগঞ্জ",
+lat: 24.4434921,
+lng: 90.7748546
+},
+
+{
+name: "Horticulture Center, Gaital, Kishoreganj",
+lat: 24.4475547,
+lng: 90.7784631
+},
+
+{
+name: "কৃষি গবেষণা উপকেন্দ্র, কিশোরগঞ্জ",
+lat: 24.4436328,
+lng: 90.7744795
+},
+
+{
+name: "District Social Service Office, Kishoreganj",
+lat: 24.4303027,
+lng: 90.7751715
+},
+
+{
+name: "Executive Engineer's Office, Education Engineering Department",
+lat: 24.4450066,
+lng: 90.7792562
+},
+
+{
+name: "LGED Bhaban, Kishoreganj",
+lat: 24.4268943,
+lng: 90.7873833
+},
+
+{
+name: "ফিশারিজ ডিপ্লোমা ইন্সটিটিউট",
+lat: 24.4365543,
+lng: 90.7727574
+}
+
+];
+
+
+/* Numbered markers */
+
+places.forEach(function(place, index) {
+
+    const numberIcon = L.divIcon({
+
+        className: '',
+
+        html:
+        '<div style="' +
+        'background:#d32f2f;' +
+        'color:white;' +
+        'width:30px;' +
+        'height:30px;' +
+        'border-radius:50%;' +
+        'display:flex;' +
+        'align-items:center;' +
+        'justify-content:center;' +
+        'font-weight:bold;' +
+        'border:2px solid white;' +
+        'box-shadow:0 2px 5px rgba(0,0,0,.4);' +
+        '">' +
+        (index + 1) +
+        '</div>',
+
+        iconSize: [34,34],
+
+        iconAnchor: [17,17]
+
+    });
+
+
+    const marker = L.marker(
+        [place.lat, place.lng],
+        {
+            icon: numberIcon
+        }
+    ).addTo(map);
+
+
+    const googleMapsLink =
+        'https://www.google.com/maps/search/?api=1&query='
+        + place.lat + ',' + place.lng;
+
+
+    marker.bindPopup(
+
+        '<b>' +
+        (index + 1) +
+        '. ' +
+        place.name +
+        '</b><br><br>' +
+
+        '<a href="' +
+        googleMapsLink +
+        '" target="_blank">' +
+
+        '📍 Google Maps-এ খুলুন' +
+
+        '</a>'
+
+    );
+
+
+    /* Permanent name beside marker */
+
+    marker.bindTooltip(
+
+        (index + 1) +
+        '. ' +
+        place.name,
+
+        {
+            permanent: true,
+            direction: 'right',
+            className: 'label',
+            offset: [10, 0]
+        }
+
+    );
+
+});
+
+
+</script>
+
+</body>
+</html>
